@@ -12,8 +12,7 @@ export function ExperienceSection() {
             Career Path
           </h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant mb-12">
-            Tracking the evolution from junior roles to architecting
-            enterprise-grade systems.
+            From junior developer to owning production SaaS and CRM systems.
           </p>
           <div className="glass p-8 rounded-xl border-l-4 border-secondary">
             <h4 className="font-label-sm text-label-sm text-secondary uppercase mb-4 tracking-widest">

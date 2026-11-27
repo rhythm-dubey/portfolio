@@ -4,7 +4,7 @@ import { projects, type CompactProject, type FeaturedProject } from "@/lib/portf
 
 function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
   return (
-    <div className="md:col-span-8 group relative overflow-hidden glass rounded-2xl h-[400px]">
+    <div className="md:col-span-8 group relative overflow-hidden glass rounded-2xl min-h-[400px]">
       <div className="absolute inset-0">
         <Image
           src={project.imageUrl}
@@ -15,32 +15,16 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-surface to-transparent md:w-2/3" />
-      <div className="relative h-full flex flex-col justify-end p-8 md:p-12 md:w-1/2">
+      <div className="relative min-h-[400px] flex flex-col justify-end p-8 md:p-12 md:w-2/3">
         <span className="font-label-sm text-label-sm text-primary uppercase mb-3">
           {project.category}
         </span>
         <h3 className="font-headline-lg text-headline-lg text-on-surface mb-4">
           {project.title}
         </h3>
-        <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+        <p className="font-body-md text-body-md text-on-surface-variant">
           {project.description}
         </p>
-        <div className="flex gap-4">
-          <button
-            type="button"
-            className="p-2 glass rounded-lg hover:text-primary transition-colors"
-            aria-label="Open project"
-          >
-            <MaterialIcon name="launch" />
-          </button>
-          <button
-            type="button"
-            className="p-2 glass rounded-lg hover:text-primary transition-colors"
-            aria-label="View source code"
-          >
-            <MaterialIcon name="code" />
-          </button>
-        </div>
       </div>
     </div>
   );
@@ -123,11 +107,11 @@ export function ProjectsSection() {
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
         <div className="mb-16">
           <h2 className="font-headline-xl text-headline-xl text-on-background mb-4">
-            Featured Shipments
+            Featured Work
           </h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-            Deep dives into architecture, migration, and full-stack
-            implementation.
+            Production client work across SaaS, CRM migration, payments, and
+            AI tooling.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">

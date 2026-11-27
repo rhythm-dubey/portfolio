@@ -23,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rhythm Dubey | Backend & Full-Stack Engineer",
+  title: "Rhythm Dubey | Backend Software Engineer",
   description:
-    "Backend engineer specializing in Laravel, PHP, and scalable SaaS systems. Architecting high-performance backends and seamless full-stack experiences.",
+    "Backend Software Engineer with 4+ years in PHP, Laravel, and MySQL: SaaS ownership, Laravel/Filament migrations, Stripe payments, and AWS deployments.",
 };
 
 export default function RootLayout({
