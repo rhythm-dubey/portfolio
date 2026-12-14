@@ -19,8 +19,10 @@ export interface SkillCategory {
 export interface FeaturedProject {
   type: "featured";
   category: string;
+  period: string;
   title: string;
   description: string;
+  highlights: string[];
   imageUrl: string;
   imageAlt: string;
 }
@@ -28,6 +30,7 @@ export interface FeaturedProject {
 export interface CompactProject {
   type: "compact";
   icon: string;
+  period?: string;
   title: string;
   description: string;
   tags?: string[];
@@ -37,11 +40,19 @@ export interface CompactProject {
 
 export type Project = FeaturedProject | CompactProject;
 
+export interface ExperienceEngagement {
+  title: string;
+  period: string;
+  bullets: string[];
+}
+
 export interface ExperienceEntry {
   period: string;
   title: string;
   company: string;
-  description: string;
+  description?: string;
+  bullets?: string[];
+  engagements?: ExperienceEngagement[];
   isCurrent?: boolean;
 }
 
@@ -68,27 +79,26 @@ export const resume = {
 };
 
 export const hero = {
-  location: "Jodhpur, India — Open to Remote",
+  location: "Jodhpur, Rajasthan, India — Open to Remote",
   name: "Rhythm Dubey",
   title: "Backend Software Engineer —",
-  titleHighlight: "PHP, Laravel & SaaS Systems",
-  bio: "4+ years building, migrating, and maintaining production web applications in PHP, Laravel, and MySQL. Sole owner of a live property-management SaaS: client requirements, Stripe payments and payouts, third-party integrations, deployments, and production support.",
+  titleHighlight: "PHP, Laravel & MySQL",
+  bio: "Backend-focused full-stack developer with 4+ years of experience in PHP, Laravel, and MySQL. Experienced in payment workflows, third-party API integration, legacy application modernisation, and production support for property and rental platforms. Uses AI coding tools (Claude Code, Cursor) with manual review and testing.",
   ctaLabel: "Get in Touch",
   ctaHref: "mailto:rhythm.dubey.connect@gmail.com",
   statusLabel: "Open to new opportunities",
   focusLabel: "// current_focus",
-  focusText: "Laravel/Filament modernization & AI-assisted delivery",
-  imageUrl:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDDwl8idr9Zc_b3sVEbZUmDiVxuq1XgIZX6o3Dus2joeqd6uWHkKdxtovN4GgRaoZdGLFOxNkqaZEuPC3DuabuPqjEgkd4SittQtV_o-wMOkyCvPToJhWfg6mnnP5KjA4Hf3NEQynC60WIEzB5ENZk57PrXCQfLTgJBMH6XLzJG0_jDMOQB_GgwLY3WKRlXhvoUNzyGCQlTS0wZ6tsLR1GXjkaXiRrxFJ9wvRDndn2XPVwwScW9nI3NK5X6Ajk6iED28TOqOzxvVlo",
+  focusText: "AI-assisted delivery, Laravel/Filament & Next.js",
+  imageUrl: "/images/hero-workspace.jpg",
   imageAlt:
-    "A cinematic close-up of a high-end mechanical keyboard illuminated by cyan and emerald neon light strips in a dark, tech-focused environment.",
+    "A cinematic close-up of a matte-black mechanical keyboard illuminated by emerald and cyan accent lights on a dark engineering desk.",
 };
 
 export const metrics: Metric[] = [
   { value: "4+", label: "Years Experience", color: "primary" },
-  { value: "50+", label: "Modules Migrated", color: "secondary" },
-  { value: "1.5 yrs", label: "Sole SaaS Ownership", color: "primary" },
-  { value: "60+", label: "AI Redesign Proposals", color: "secondary" },
+  { value: "1/3+", label: "CRM Migration Tickets", color: "secondary" },
+  { value: "7+", label: "Production Platforms", color: "primary" },
+  { value: "4", label: "Payment Gateways", color: "secondary" },
 ];
 
 export interface PhilosophyParagraph {
@@ -103,25 +113,26 @@ export interface Philosophy {
   title: string;
   paragraphs: PhilosophyParagraph[];
 }
+
 export const philosophy: Philosophy = {
   eyebrow: "How I Work",
   title: "Production First",
   paragraphs: [
     {
-      text: "I work mainly in ",
+      text: "I'm a backend-focused full-stack developer with 4+ years in ",
       highlight: "PHP, Laravel & MySQL",
       suffix:
-        ", turning client requirements into features that hold up in production.",
+        ", building and supporting production systems for property, rental, and service platforms.",
     },
     {
-      text: "Most of my work is on ",
-      highlight: "live SaaS and CRM platforms",
+      text: "My day-to-day centers on ",
+      highlight: "payments, API integrations & legacy modernisation",
       highlightClass: "text-secondary",
       suffix:
-        ": modernizing legacy Core PHP to Laravel/Filament, Stripe payments and payouts, third-party API integrations, and AWS deployments.",
+        ": Stripe cards, ACH, direct debit, webhooks, multi-bank payouts, Laravel/Filament migrations, and AWS production support.",
     },
     {
-      text: "I use AI-assisted development (Claude Code, Cursor) to move faster, and I review and test every change before it ships.",
+      text: "I use AI coding tools (Claude Code, Cursor) to deliver faster—including Next.js, Payload CMS, and Node.js builds—with manual review and testing before release.",
     },
   ],
 };
@@ -131,37 +142,80 @@ export const skillCategories: SkillCategory[] = [
     icon: "terminal",
     title: "Backend Core",
     variant: "primary",
-    tags: ["PHP", "Laravel", "Filament", "Livewire", "CodeIgniter", "REST APIs", "MVC"],
+    tags: [
+      "PHP",
+      "Laravel",
+      "Filament",
+      "Livewire",
+      "CodeIgniter",
+      "REST APIs",
+      "Eloquent",
+      "Queues & Cron Jobs",
+      "Auth & RBAC Policies",
+    ],
   },
   {
     icon: "layers",
     title: "Frontend",
     variant: "secondary",
-    tags: ["JavaScript", "HTML5", "CSS3", "Bootstrap", "jQuery", "Blade"],
-  },
-  {
-    icon: "shield_lock",
-    title: "Auth & Security",
-    variant: "primary",
-    tags: ["Sanctum", "OAuth", "2FA", "Policies/Gates (RBAC)", "Cron Jobs", "Query Optimization"],
+    tags: [
+      "JavaScript",
+      "Blade",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "jQuery / AJAX",
+    ],
   },
   {
     icon: "cloud",
-    title: "Data, Cloud & Messaging",
-    variant: "secondary",
-    tags: ["MySQL", "AWS EC2", "AWS SES", "AWS SNS", "Firebase Cloud Messaging", "Pusher / Laravel Echo"],
+    title: "Databases & Cloud",
+    variant: "primary",
+    tags: ["MySQL", "PostgreSQL", "SQL", "AWS EC2", "AWS SES", "AWS SNS"],
   },
   {
     icon: "payments",
-    title: "Integrations",
+    title: "Payments",
+    variant: "secondary",
+    tags: [
+      "Stripe Cards & ACH",
+      "Direct Debit",
+      "Webhooks & Refunds",
+      "Multi-Account Payouts",
+      "Stripe Identity",
+      "CCAvenue",
+      "PhonePe",
+      "PayU",
+    ],
+  },
+  {
+    icon: "hub",
+    title: "Integrations & Real-Time",
     variant: "primary",
-    tags: ["Stripe Connect", "Stripe Identity", "TransUnion", "Signable", "SmartSearch", "Giraffe360", "CCAvenue", "PhonePe", "PayU"],
+    tags: [
+      "Pusher",
+      "E-Signature APIs",
+      "AML & Credit Screening",
+      "Transactional Email",
+      "Push Notifications",
+      "Virtual Tours",
+    ],
   },
   {
     icon: "smart_toy",
-    title: "AI & Tooling",
+    title: "AI-Assisted & Tooling",
     variant: "secondary",
-    tags: ["Claude Code", "Cursor", "Git", "GitHub", "Postman", "JIRA", "Trello"],
+    tags: [
+      "Claude Code",
+      "Cursor",
+      "Next.js",
+      "Payload CMS",
+      "Node.js",
+      "Git & GitHub",
+      "Postman",
+      "JIRA & Trello",
+    ],
   },
 ];
 
@@ -169,59 +223,83 @@ export const projects: Project[] = [
   {
     type: "featured",
     category: "Property Management SaaS",
-    title: "My Rental Spot",
+    period: "May 2024 – Mar 2026",
+    title: "Property Management SaaS Platform",
     description:
-      "Sole developer on a live SaaS for ~1.5 years after handover. Built multi-bank-account payouts per user with Stripe Connected Accounts, Stripe Identity tenant verification, REST APIs for the mobile app, push notifications, 2FA, and real-time messaging. Deployed on AWS EC2.",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDnbCIwsLuwY1dh5c2O7qOBO4xoFHMldLli_LAAWh4xmWOkuWmOR7QmHd2rkd3P1fM1cdxmwMbrxqQrt3tWeKRRf7x0fDIA8hKj5uznGyb8dzBX2AXN3X45eWbqJBI1XnEggsnlX0a4zsCg_vEIaGk0nB3EaFAvl7QppbUrKWrsQwNMRBItgZuGPWs80FMgU11_PHgsHxpS0eoc7aDFm_qxbnBupb1IqfjdyfEo0iO7WoA-vjIroVlyDrf_uyihMx7xdMaFbH5vsAI",
+      "Served as main developer for a live platform covering feature delivery, issue resolution, client calls, AWS EC2 deployments, and production support. Built rent payment workflows (card & bank payments, autopay, late fees, pro-rated rent, multi-bank payouts), an owner portal with financials and exportable reports, real-time notifications, live chat, identity verification, insurance quotes, social login, and mobile app APIs.",
+    highlights: ["Stripe Payouts", "Owner Portal", "Real-Time Chat", "AWS EC2"],
+    imageUrl: "/images/featured-saas.jpg",
     imageAlt:
-      "Property management SaaS dashboard with analytics, financial operations, tenant management, and administrative controls.",
+      "Dark-mode property management SaaS analytics and payment workflow dashboard visualization.",
   },
   {
     type: "compact",
     icon: "database_upload",
-    title: "Saturio CRM Migration",
+    period: "Sep 2025 – Nov 2026",
+    title: "Property Management CRM Migration",
     description:
-      "Migrated 50+ core business modules (Vendor, Guarantor, Directory, Applicant) from legacy Core PHP to Laravel/Filament, delivering 203 of 552 migration tickets (~37%). Integrated Signable, SmartSearch, and Giraffe360, and fixed production HTTP 500s caused by heavy eager loading and duplicate queries.",
-    highlights: ["Laravel/Filament", "203 / 552 Tickets", "Policies/Gates"],
+      "Migrated core business modules, scheduled jobs, and email workflows from legacy PHP to Laravel/Filament, closing over a third of the migration tickets. Built accounting features (bank payment exports with audit log, commission rules, rent reviews, invoice rounding), integrated e-signature, AML screening, virtual tour, and email APIs, resolved slow pages and 500 errors with query tuning and indexes, and refactored authorization policies with permission caching.",
+    highlights: ["Laravel / Filament", "1/3+ Tickets Closed", "Policy Caching"],
   },
   {
     type: "compact",
-    icon: "auto_awesome",
-    title: "AI Design-Automation Tool",
+    icon: "calendar_month",
+    period: "Nov 2026 – Present · AI-Assisted",
+    title: "Service Booking Website",
     description:
-      "Internal tool (Node.js, Claude Code CLI) that generates multi-page website redesigns from requirements, with version branching and parallel job queues. Used to produce 60+ client redesign proposals.",
-    tags: ["Node.js", "Claude Code CLI", "Job Queues"],
+      "Sole developer of a full-stack service booking platform built with Next.js, Payload CMS, and PostgreSQL covering package bookings, online payments, refunds, and customer intake forms.",
+    tags: ["Next.js", "Payload CMS", "PostgreSQL", "Payments & Refunds"],
   },
   {
     type: "compact",
     icon: "apartment",
-    title: "Rentler — Rental Marketplace",
+    period: "Nov 2024 – Jul 2025",
+    title: "Rental Marketplace",
     description:
-      "Audited and completed an in-progress marketplace: fixed core payment calculation defects, extended REST APIs, and integrated a Python/OpenCV face-verification script into the Laravel backend workflow.",
-    tags: ["Laravel", "REST APIs", "Python/OpenCV"],
+      "Took over a partly built platform and became its largest code contributor across web, admin, and mobile APIs. Built online payments including direct debit, scheduled autopay, refunds, and webhook handling, plus order APIs for delivery, returns, cancellations, and pricing.",
+    tags: ["Laravel", "Direct Debit", "Webhooks", "Order APIs"],
+  },
+  {
+    type: "compact",
+    icon: "auto_awesome",
+    period: "Nov 2026 – Present · AI-Assisted",
+    title: "AI-Assisted Internal Tools",
+    description:
+      "Built an internal Node.js tool that drafts website redesigns from requirements with versioning and parallel job processing, alongside an internal Laravel task management application with notifications, attachments, and token-secured access for AI tools.",
+    tags: ["Node.js", "Laravel", "Parallel Jobs", "Token Auth"],
+  },
+  {
+    type: "compact",
+    icon: "monitoring",
+    period: "Nov 2026 – Present · AI-Assisted",
+    title: "IT Monitoring Platform Enhancements",
+    description:
+      "Delivered passkey sign-in, remote software installation workflows, and custom device monitoring capabilities on an existing IT monitoring platform.",
+    tags: ["Passkeys", "Remote Install", "Device Monitoring"],
   },
   {
     type: "compact",
     icon: "restaurant",
-    title: "Catering Order Management",
+    period: "Nov 2023 – Feb 2024",
+    title: "Catering Order System",
     description:
-      "Order management system covering order tracking, event scheduling, and PDF and label generation.",
-    tags: ["CodeIgniter", "MySQL", "PDF Generation"],
+      "Built a catering order system in CodeIgniter and MySQL covering order tracking, event scheduling, PDFs, and label generation.",
+    tags: ["CodeIgniter", "MySQL", "PDF & Labels"],
   },
   {
     type: "compact",
     icon: "storefront",
-    title: "Handicraft & Furniture E-commerce",
+    period: "Nov 2022 – Oct 2023",
+    title: "White-Label E-Commerce & Quotations",
     description:
-      "Quotation management and e-commerce platforms with authentication, product catalogues, cart, checkout, and quotation generation. White-label deployments per client with CCAvenue, PhonePe, and PayU.",
-    tags: ["CodeIgniter", "MySQL", "Payment Gateways"],
+      "Built quotation and e-commerce platforms in CodeIgniter and MySQL for handicraft and furniture businesses covering catalogue, cart, checkout, and quotes. Set up per-client white-label versions, integrated CCAvenue, PhonePe, and PayU, and managed Hostinger servers.",
+    tags: ["CodeIgniter", "MySQL", "CCAvenue / PhonePe / PayU"],
   },
 ];
 
 export const education: Education = {
-  degree: "BCA — 84%",
-  institution: "Lachoo Memorial College, Jodhpur · 2019–2022",
+  degree: "Bachelor of Computer Applications (BCA)",
+  institution: "Lachoo Memorial College, Jodhpur · 2019 – 2022",
 };
 
 export const experienceEntries: ExperienceEntry[] = [
@@ -229,48 +307,97 @@ export const experienceEntries: ExperienceEntry[] = [
     period: "Apr 2024 – Present",
     title: "Developer",
     company: "Web Techno Softwares, Jodhpur",
-    description:
-      "AI Team (Nov 2026 – present): delivering client features and internal tools with Claude Code, including a design-automation tool used for 60+ redesign proposals. Before that: migrated 50+ Saturio CRM modules from Core PHP to Laravel/Filament, owned My Rental Spot end to end for ~1.5 years (Stripe Connect payouts, mobile APIs, AWS EC2 deployments), completed the Rentler marketplace, and guided a junior developer.",
     isCurrent: true,
+    engagements: [
+      {
+        title: "Client projects and internal tools (AI team)",
+        period: "Nov 2026 – Present · AI-assisted delivery",
+        bullets: [
+          "Sole developer of a service booking website (Next.js, Payload CMS, PostgreSQL) covering package bookings, online payments, refunds, and customer intake forms.",
+          "Built an internal Node.js tool that drafts website redesigns from requirements, with versioning and parallel job processing.",
+          "Built an internal Laravel task management application with notifications, attachments, and token-secured access for AI tools.",
+          "Delivered passkey sign-in, remote software installation, and custom device monitoring on an existing IT monitoring platform.",
+        ],
+      },
+      {
+        title: "Property management CRM: legacy PHP to Laravel/Filament",
+        period: "Sep 2025 – Nov 2026",
+        bullets: [
+          "Migrated core business modules, scheduled jobs, and email workflows to Laravel/Filament, closing over a third of the migration tickets.",
+          "Developed accounting features including bank payment exports with an audit log, commission rules, rent reviews, and invoice rounding.",
+          "Integrated e-signature, AML screening, virtual tour, and transactional email APIs.",
+          "Resolved slow pages and production 500 errors by removing redundant queries and adding database indexes.",
+          "Refactored authorization policies across the application and added permission caching.",
+        ],
+      },
+      {
+        title: "Property management SaaS platform",
+        period: "May 2024 – Mar 2026",
+        bullets: [
+          "Served as main developer for a live platform: feature delivery, issue resolution, client calls, AWS EC2 deployments, and production support.",
+          "Developed rent payment workflows covering card and bank payments, autopay, late fees, pro-rated rent, and payouts to multiple bank accounts.",
+          "Built an owner portal with dashboard, financials, bills, and exportable reports.",
+          "Replaced polling with real-time notifications and added live chat support.",
+          "Added identity verification, insurance quotes, and social login, and extended mobile app APIs.",
+          "Supported the onboarding of a junior developer.",
+        ],
+      },
+      {
+        title: "Rental marketplace",
+        period: "Nov 2024 – Jul 2025",
+        bullets: [
+          "Took over a partly built platform and became its largest code contributor across web, admin, and mobile APIs.",
+          "Built online payments including direct debit, scheduled autopay, refunds, and webhook handling.",
+          "Developed order APIs for delivery, returns, cancellations, and pricing.",
+        ],
+      },
+    ],
   },
   {
     period: "Nov 2023 – Feb 2024",
     title: "Web Developer",
     company: "Fistreet Systems",
-    description:
-      "Built a catering order management system in CodeIgniter/MySQL (order tracking, event scheduling, PDF and label generation), plus custom Laravel CRM modules and responsive business websites.",
+    bullets: [
+      "Built a catering order system in CodeIgniter/MySQL: order tracking, event scheduling, PDFs, and labels.",
+      "Delivered custom Laravel CRM modules and responsive business websites.",
+    ],
   },
   {
     period: "Nov 2022 – Oct 2023",
     title: "Web Developer",
     company: "Webitute",
-    description:
-      "Built quotation management and e-commerce platforms in CodeIgniter/MySQL for handicraft and furniture businesses, delivered white-label deployments per client, integrated CCAvenue, PhonePe, and PayU, and managed Hostinger production environments.",
+    bullets: [
+      "Built quotation and e-commerce sites in CodeIgniter/MySQL for handicraft and furniture businesses, covering catalogue, cart, checkout, and quotes.",
+      "Set up per-client white-label versions, integrated CCAvenue, PhonePe, and PayU, and managed Hostinger servers.",
+    ],
   },
   {
     period: "Jun 2022 – Oct 2022",
     title: "Junior Web Developer",
-    company: "Web Techno Softwares",
-    description:
-      "Developed features and fixed defects across Laravel and CodeIgniter applications (My Rental Spot, iMove360 CRM, Pico Thai accounting) using JIRA and Trello.",
+    company: "Web Techno Softwares, Jodhpur",
+    bullets: [
+      "Built features and fixed bugs in Laravel and CodeIgniter applications, including a CRM and an accounting system.",
+    ],
   },
 ];
 
 export const footer = {
   brand: "Rhythm.dev",
-  tagline: "Backend Software Engineer",
+  tagline: "Backend Software Engineer (PHP / Laravel)",
   copyright: "© 2026 Rhythm Dubey",
   socialLinks: [
     { label: "Email", href: "mailto:rhythm.dubey.connect@gmail.com" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/rhythm-dubey-7770882b8" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/rhythm-dubey-7770882b8",
+    },
     { label: "GitHub", href: "https://github.com/rhythm-dubey" },
   ] satisfies SocialLink[],
 };
 
 export const contact = {
   title: "Get in Touch",
-  subtitle:
-    "Have a backend role or project in mind? Let's talk.",
+  subtitle: "Have a backend role or project in mind? Let's talk.",
   fields: {
     name: { label: "Name", placeholder: "John Doe" },
     email: { label: "Email", placeholder: "john@example.com" },

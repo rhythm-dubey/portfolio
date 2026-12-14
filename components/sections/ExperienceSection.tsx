@@ -12,7 +12,8 @@ export function ExperienceSection() {
             Career Path
           </h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant mb-12">
-            From junior developer to owning production SaaS and CRM systems.
+            From junior developer to owning live SaaS, CRM modernisation, and
+            AI-assisted delivery.
           </p>
           <div className="glass p-8 rounded-xl border-l-4 border-secondary">
             <h4 className="font-label-sm text-label-sm text-secondary uppercase mb-4 tracking-widest">
@@ -53,9 +54,45 @@ export function ExperienceSection() {
                 <p className="font-body-md text-body-md text-secondary mb-4">
                   {entry.company}
                 </p>
-                <p className="font-body-lg text-body-lg text-on-surface-variant">
-                  {entry.description}
-                </p>
+
+                {entry.description && (
+                  <p className="font-body-lg text-body-lg text-on-surface-variant">
+                    {entry.description}
+                  </p>
+                )}
+
+                {entry.bullets && entry.bullets.length > 0 && (
+                  <ul className="space-y-2 font-body-md text-body-md text-on-surface-variant list-disc pl-5 marker:text-primary/70">
+                    {entry.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {entry.engagements && entry.engagements.length > 0 && (
+                  <div className="space-y-6 mt-4">
+                    {entry.engagements.map((engagement) => (
+                      <div
+                        key={engagement.title}
+                        className="glass rounded-xl p-6 border border-outline-variant/20"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+                          <h4 className="font-body-lg text-body-lg font-semibold text-on-surface">
+                            {engagement.title}
+                          </h4>
+                          <span className="font-code-md text-[12px] text-primary shrink-0">
+                            {engagement.period}
+                          </span>
+                        </div>
+                        <ul className="space-y-2 font-body-md text-body-md text-on-surface-variant list-disc pl-5 marker:text-secondary/70">
+                          {engagement.bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

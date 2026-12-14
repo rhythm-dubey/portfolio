@@ -14,15 +14,20 @@ export function SiteFooter() {
           {footer.copyright}
         </div>
         <div className="flex items-center gap-6">
-          {footer.socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-on-surface-variant hover:text-primary transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <span className="font-label-sm text-label-sm">{link.label}</span>
-            </a>
-          ))}
+          {footer.socialLinks.map((link) => {
+            const isExternal = link.href.startsWith("http");
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className="text-on-surface-variant hover:text-primary transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
+              >
+                <span className="font-label-sm text-label-sm">{link.label}</span>
+              </a>
+            );
+          })}
         </div>
       </div>
     </footer>

@@ -50,11 +50,11 @@ export function HeroSection() {
               src={hero.imageUrl}
               alt={hero.imageAlt}
               fill
-              className="object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+              className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
               sizes="(min-width: 768px) 40vw, 0px"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 p-6 glass rounded-xl border-l-4 border-primary">
               <p className="font-code-md text-code-md text-primary mb-2">
                 {hero.focusLabel}
